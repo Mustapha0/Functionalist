@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تاريخ اللسانيات: الدراسات اللغوية بين الشرق والغرب</title>
+<link rel="stylesheet" href="lib/book.css">
+</head><body class="book">
+<header class="cover">
+ <small>دروس مرسومة على السبّورة · ستة فصول</small>
+ <h1>تاريخ اللسانيات: الدراسات اللغوية بين الشرق والغرب</h1>
+ <p>لكل فصل درس صامت متحرك من نحو عشر محطات، تتخلله أسئلة تحقّق سريعة وتدريب ختامي.</p>
+ <p>إعداد د. محمد الغازي</p>
+ <a class="go" id="start" href="ch01/index.html">ابدأ من الفصل الأول</a>
+</header>
+<main id="contents" aria-label="فهرس الكتاب"></main>
+<footer>تُحفظ علامات إتمام الفصول في متصفحك فقط.</footer>
+<script src="unit-art.js"></script>
+<script>
+var UNITS=[
+ {t:'الوحدة الأولى: الأصول: النشأة والكتابة',d:'من سؤال نشأة اللغة إلى تطور الكتابة وأقسام الكلام.',c:[1,2]},
+ {t:'الوحدة الثانية: التراثان العربي والغربي',d:'العبقرية اللغوية العربية والفكر اللغوي الغربي.',c:[3,4]},
+ {t:'الوحدة الثالثة: اللسانيات الحديثة والحاسوب',d:'المناهج الحديثة ومستويات التحليل والبعد الحاسوبي.',c:[5,6]}];
+var CH={1:['الأول','إبستمولوجيا اللغة: سؤال النشأة'],2:['الثاني','الكتابة واللغة: من نشأة الخط إلى أقسام الكلام'],
+ 3:['الثالث','العبقرية اللغوية العربية'],4:['الرابع','الفكر اللغوي الغربي'],5:['الخامس','المناهج اللسانية الحديثة'],
+ 6:['السادس','مستويات التحليل اللساني والبعد الحاسوبي']};
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+var main=document.getElementById('contents'),html='';
+UNITS.forEach(function(u,i){
+  html+='<section class="unit"><div class="art">'+UNIT_ART[i]()+'</div><div style="flex:1;min-width:0"><h2>'+u.t+'</h2><p class="lede">'+u.d+'</p><div class="chapters">';
+  u.c.forEach(function(n){
+    var done=false;try{done=!!JSON.parse(localStorage.getItem('lingbook:ch0'+n)||'null');}catch(e){}
+    html+='<a class="chap" href="ch0'+n+'/index.html"><span class="no">'+ar(n)+'</span><span class="tt">الفصل '+CH[n][0]+': '+CH[n][1]+'</span><span class="meta">نحو ٧ دقائق</span><span class="tick" aria-label="'+(done?'مكتمل':'')+'">'+(done?'✓':'')+'</span></a>';
+  });
+  html+='</div></div></section>';
+});
+main.innerHTML=html;
+</script></body></html>

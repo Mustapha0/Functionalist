@@ -1,0 +1,29 @@
+/* engine.css - player shell for the silent whiteboard lessons (stand-in lib) */
+html,body{margin:0;height:100%;background:#0f1a1f;color:#e8eef0;
+  font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,"DejaVu Sans",sans-serif}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#stagewrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#stage{display:block;height:auto;aspect-ratio:16/9;background:#fbf9f3;direction:rtl;
+  width:min(100vw,calc((100vh - 72px) * 16 / 9));
+  width:min(100vw,calc((100dvh - 72px) * 16 / 9));box-shadow:0 8px 40px #0008}
+#stage text{direction:rtl;font-family:inherit}
+#stage .btn{cursor:pointer}
+#stage .btn:focus{outline:none}
+#stage .btn:focus rect{stroke:#1d4ed8;stroke-width:5}
+#bar{height:72px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:6px 10px;
+  background:#16262d;direction:rtl;position:relative}
+#bar button,#bar a{font:inherit;font-size:16px;color:#e8eef0;background:#244048;border:0;border-radius:10px;
+  min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;
+  align-items:center;justify-content:center;white-space:nowrap}
+#bar button:hover,#bar a:hover{background:#2f5560}
+#bar button:focus-visible,#bar a:focus-visible{outline:3px solid #fde68a}
+#bar .grow{flex:1;min-width:0;display:flex;align-items:center;gap:10px;justify-content:center}
+#blabel{font-size:15px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dots{display:flex;gap:6px}
+#dots button{min-width:0;min-height:0;width:14px;height:14px;padding:0;border-radius:50%;background:#3b5963}
+#dots button.on{background:#fde68a}
+#dots button.done{background:#5eead4}
+#prog{position:absolute;top:0;right:0;height:3px;background:#5eead4;width:0;transition:width .3s}
+#rot{display:none;text-align:center;font-size:15px;padding:8px;background:#fde68a;color:#3a2a00}
+@media (orientation:portrait) and (max-width:700px){#rot{display:block}}
+@media (max-width:640px){#dots{display:none}#bar button,#bar a{padding:0 10px;font-size:14px}}

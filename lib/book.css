@@ -1,0 +1,28 @@
+/* book.css - cover and contents page (stand-in lib) */
+*{box-sizing:border-box}
+body.book{margin:0;background:#fbf9f3;color:#1f2a37;direction:rtl;
+  font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,"DejaVu Sans",sans-serif;line-height:1.6}
+.cover{background:#0f3d3e;color:#fbf9f3;padding:56px 20px 44px;text-align:center}
+.cover small{display:block;color:#9fd8cf;font-size:18px;margin-bottom:10px}
+.cover h1{margin:0 auto 12px;font-size:clamp(28px,5vw,52px);max-width:900px;line-height:1.3}
+.cover p{margin:6px auto;max-width:720px;font-size:clamp(16px,2.2vw,22px);opacity:.92}
+.cover .go{display:inline-block;margin-top:22px;background:#fde68a;color:#3a2a00;font-weight:700;
+  padding:12px 28px;border-radius:14px;text-decoration:none;font-size:20px}
+.cover .go:focus-visible,.chap:focus-visible{outline:4px solid #1d4ed8}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+.unit{background:#fff;border:3px solid #e2e8f0;border-radius:22px;margin:22px 0;padding:18px 20px;display:flex;gap:20px;align-items:flex-start}
+.unit .art{flex:0 0 150px}
+.unit .art svg{width:150px;height:auto;display:block}
+.unit h2{margin:0 0 4px;font-size:26px;color:#0f766e}
+.unit .lede{margin:0 0 12px;color:#64748b;font-size:17px}
+.chapters{display:grid;gap:10px}
+.chap{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;border:2px solid #cbd5e1;
+  border-radius:14px;padding:10px 14px;background:#fbf9f3;min-height:56px}
+.chap:hover{border-color:#0f766e;background:#d9f0ec}
+.chap .no{flex:0 0 40px;height:40px;border-radius:50%;background:#0f766e;color:#fff;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:20px}
+.chap .tt{flex:1;font-size:19px;font-weight:700}
+.chap .meta{font-size:14px;color:#64748b;white-space:nowrap}
+.chap .tick{color:#15803d;font-weight:800;min-width:1.2em}
+footer{text-align:center;color:#64748b;font-size:14px;padding:0 16px 30px}
+@media (max-width:640px){.unit{flex-direction:column}.unit .art{flex:none;width:110px}.unit .art svg{width:110px}}
